@@ -1,5 +1,7 @@
 # CPU vs MPS Query Performance Study
 
+> **Benchmark hardware:** All performance measurements on this page were collected on an Apple M1 Max. Results on other systems will vary.
+
 ## Executive Summary
 
 emailindex uses `BAAI/bge-small-en-v1.5` to turn each semantic query into one 384-dimensional vector. This study compares query embedding on the Apple Silicon CPU with Apple's Metal Performance Shaders (MPS) GPU backend after the semantic retriever was migrated to sqlite-vec exact cosine `MATCH`.
@@ -15,7 +17,8 @@ The result is nuanced:
 
 ## Test Environment
 
-- macOS on Apple Silicon
+- Apple M1 Max
+- macOS
 - MPS available: yes
 - CUDA available: no
 - SQLite `3.53.4`

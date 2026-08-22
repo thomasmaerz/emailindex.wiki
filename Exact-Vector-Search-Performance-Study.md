@@ -1,5 +1,7 @@
 # Exact Vector Search Performance Study
 
+> **Benchmark hardware:** All performance measurements on this page were collected on an Apple M1 Max. Results on other systems will vary.
+
 ## Summary
 
 emailindex migrated its semantic retriever from a scalar SQL cosine scan to stable sqlite-vec `vec0 MATCH` exact K-nearest-neighbor retrieval. The change preserves exact cosine ranking and the existing hybrid Reciprocal Rank Fusion strategy; it does not introduce approximate nearest-neighbor indexing.
@@ -32,7 +34,7 @@ WHERE embedding MATCH ?
 
 ## Prior Baseline (August 14, 2026)
 
-The original study used SQLite `3.53.3`, sqlite-vec `v0.1.9`, and 81,264 BGE-small 384-dimensional vectors. Three consecutive runs produced:
+The original study used an Apple M1 Max, SQLite `3.53.3`, sqlite-vec `v0.1.9`, and 81,264 BGE-small 384-dimensional vectors. Three consecutive runs produced:
 
 | Retrieval path | Run 1 | Run 2 | Run 3 |
 |---|---:|---:|---:|
@@ -70,7 +72,8 @@ Key decisions:
 
 ### Environment
 
-- macOS / Apple Silicon
+- Apple M1 Max
+- macOS
 - SQLite `3.53.4`
 - sqlite-vec `v0.1.9`
 - 81,264 vectors
