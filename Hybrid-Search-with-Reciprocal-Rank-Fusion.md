@@ -1,4 +1,3 @@
-Welcome to the emailindex wiki!
 # Why Two Search Engines Are Better Than One
 
 Email search usually falls into two camps: **keyword search** (like Ctrl+F, but for your whole inbox) and **semantic search** (finding emails by meaning, even when the exact words don't match). Each has glaring blind spots.
